@@ -1,0 +1,16 @@
+# exclude git related file
+.Git
+.gitignore
+
+# Docker
+.dockerignore
+
+# Python
+__pycache__/
+app/__pycache__/
+app/*/__pycache__/
+app/*/*/__pycache__/
+app/*/*/*/__pycache__/
+.env
+.venv
+venv
