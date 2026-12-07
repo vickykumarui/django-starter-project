@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   app:
     build:
@@ -10,3 +8,22 @@ services:
       - ./app:/app
     command: >
       sh -c "python manage.py runserver 0.0.0.0:8080"
+    environment:
+      - DB_HOST=db # same as sevice name
+      - DB_NAME=devdb
+      - DB_USER=devuser
+      - DB_PASS=vicky
+    depends_on:
+      - db
+  
+  db:
+    image: postgres:17-alpine3.21
+    volumes:
+      - dev-db-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=devdb
+      - POSTGRES_USER=devuser
+      - POSTGRES_PASSWORD=vicky
+
+volumes:
+  dev-db-data:
